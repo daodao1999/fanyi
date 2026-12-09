@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fanyi Test Page</title>
+  <style>
+    body { max-width: 760px; margin: 40px auto; padding: 0 20px; font: 16px/1.7 Georgia, serif; color: #222; }
+    h1 { font-family: system-ui, sans-serif; }
+    nav ul { display: flex; gap: 18px; list-style: none; padding: 0; font-family: system-ui, sans-serif; }
+    nav a { color: #2f6fed; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { border: 1px solid #ddd; padding: 8px 10px; text-align: left; }
+    .code { background: #f5f5f5; padding: 12px; border-radius: 8px; font-family: monospace; white-space: pre; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/docs">Documentation</a></li>
+      <li><a href="/about">About us</a></li>
+    </ul>
+  </nav>
+
+  <h1>A practical guide to browser translation</h1>
+
+  <p>
+    Translation is no longer a luxury. When you read articles from around the world,
+    a good <strong>bilingual translator</strong> helps you understand the original
+    meaning without losing the context. This extension is designed to be
+    <em>fast, unobtrusive, and easy to use</em>.
+  </p>
+
+  <p>
+    The first step is to select the language you want to read in. For example, if you
+    are learning English, you can keep the original text and show the translation
+    below each paragraph. You can also switch to <a href="https://example.com">translation-only mode</a>
+    when you just want to read quickly.
+  </p>
+
+  <h2>What you can do</h2>
+  <ul>
+    <li>Translate an entire web page with a single click.</li>
+    <li>Select any text and translate it from the context menu.</li>
+    <li>Translate new content as it loads on dynamic websites.</li>
+    <li>Choose between Microsoft Bing, Google, MyMemory, or your own LibreTranslate server.</li>
+  </ul>
+
+  <blockquote>
+    A good translation keeps both the meaning and the tone of the original. Sometimes
+    the simplest sentence is the hardest one to translate well.
+  </blockquote>
+
+  <h2>Comparison</h2>
+  <table>
+    <thead>
+      <tr><th>Feature</th><th>Support</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Full page translation</td><td>Yes</td></tr>
+      <tr><td>Bilingual display</td><td>Yes</td></tr>
+      <tr><td>Selection translation</td><td>Yes</td></tr>
+      <tr><td>Automatic translation</td><td>Optional</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Code is not translated</h2>
+  <pre class="code">const message = "Hello, world!";
+console.log(message);</pre>
+  <p>The code block above should stay exactly as it is, which is important for developers.</p>
+
+  <h2>Already in Chinese</h2>
+  <p>这一段已经是中文，当目标语言设置为简体中文时，应当保持原样，不会重复显示。</p>
+
+  <h2>Dynamic content</h2>
+  <p>Click the button below to append a new paragraph. The extension should translate it automatically.</p>
+  <button id="add">Add dynamic content</button>
+  <div id="dynamic"></div>
+
+  <div class="hidden">This hidden paragraph should not be translated.</div>
+
+  <script>
+    let n = 0;
+    document.getElementById('add').addEventListener('click', () => {
+      n++;
+      const p = document.createElement('p');
+      p.textContent = 'This is dynamically added paragraph number ' + n +
+        '. It was inserted after the page finished loading, and a good translator should handle it gracefully.';
+      document.getElementById('dynamic').appendChild(p);
+    });
+  </script>
+</body>
+</html>

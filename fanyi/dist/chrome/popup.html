@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>网页翻译</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="head">
+      <div class="brand">
+        <img src="icons/icon32.png" alt="">
+        <span>网页翻译</span>
+      </div>
+      <button id="openOptions" class="icon-btn" type="button" title="设置">⚙</button>
+    </header>
+
+    <main>
+      <div class="field">
+        <label for="targetLang">翻译成</label>
+        <select id="targetLang"></select>
+      </div>
+
+      <div class="field">
+        <label for="provider">翻译服务</label>
+        <select id="provider">
+          <option value="bing">必应（推荐，国内可用）</option>
+          <option value="google">谷歌翻译</option>
+          <option value="mymemory">MyMemory（兜底）</option>
+          <option value="libre">LibreTranslate（自建）</option>
+          <option value="auto">自动选择</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>显示方式</label>
+        <div class="seg" id="displayMode">
+          <button type="button" data-mode="bilingual">双语对照</button>
+          <button type="button" data-mode="replace">仅译文</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="translateBtn" class="primary" type="button">翻译此页</button>
+        <button id="restoreBtn" class="ghost" type="button">还原</button>
+      </div>
+
+      <div id="progressWrap" class="progress-wrap hidden">
+        <div class="progress"><div id="progressBar"></div></div>
+        <div id="statusText" class="status"></div>
+      </div>
+
+      <div id="notice" class="notice hidden"></div>
+
+      <label class="switch-row" for="autoSite">
+        <span>本网站自动翻译</span>
+        <span class="switch-wrap">
+          <input type="checkbox" id="autoSite">
+          <span class="switch"></span>
+        </span>
+      </label>
+
+      <p class="hint-line">快捷键 <kbd>Alt</kbd>+<kbd>T</kbd> 翻译 / 还原；右键菜单可翻译选中文本。</p>
+    </main>
+  </div>
+
+  <script src="lib/compat.js"></script>
+  <script src="lib/languages.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

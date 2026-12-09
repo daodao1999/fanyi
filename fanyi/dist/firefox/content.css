@@ -1,0 +1,42 @@
+/* 译文样式：尽量继承原文排版，避免被网站自身样式干扰 */
+.fanyi-block {
+  display: block !important;
+  margin: 0.4em 0 0 !important;
+  padding: 0 0 0 0.55em !important;
+  border: 0 !important;
+  border-inline-start: 2px solid var(--fanyi-accent, #2f6fed) !important;
+  background: transparent !important;
+  color: inherit !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  font-style: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: normal !important;
+  text-align: inherit !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  text-indent: 0 !important;
+  white-space: normal !important;
+  float: none !important;
+  position: static !important;
+  opacity: 0.95;
+  unicode-bidi: isolate;
+}
+
+.fanyi-block.fanyi-plain {
+  padding-inline-start: 0 !important;
+  border-inline-start: 0 !important;
+}
+
+/* “仅译文”模式下隐藏原文 */
+.fanyi-original {
+  display: none !important;
+}
+
+@media print {
+  .fanyi-block {
+    border-inline-start: 0 !important;
+    padding-inline-start: 0 !important;
+  }
+}
